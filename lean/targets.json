@@ -24,6 +24,30 @@
           "value": "判定方差定理所用的重复次数下界能否保证以指数精度逼近复酉 Haar 二阶矩。"
         }
       },
+      "review": {
+        "boundary_cases": "For n at most k, the moment and spectral conditions are outside the quantified tail. At n = k + 1 the dimension is n and the second eigenvalue and Haar formula are defined. Gates fix configurations with equally occupied endpoints.",
+        "correspondence": {
+          "conclusion": "The full repeated circuit is required to have operator-norm error bounded by a positive constant times a decaying exponential for all sufficiently large qubit counts. The constants may depend on the fixed data.",
+          "correspondence": "Eight-point averaging integrates all frequencies of modulus at most four, and independence factors the repeated moment into the time-ordered product. The inverse Gram matrix of the two unitary pairings gives the Haar projector. The smallest zero-sum eigenvalue gap recovers the repetition bound.",
+          "definitions": "Definitions 2–4 and Eq. (20) fix the weight sector, gate matrices and repeated pattern. Equations (F.8) and (F.14) give the stochastic product, and Eqs. (F.90) and (F.91) give the complex Haar moment and the operator-norm error.",
+          "hypotheses": "Fix any positive weight, and quantify over connected time-ordered patterns with polynomially bounded gate count and positive repetition sequences satisfying the eventual lower bound. The circuit samples the product of uniform angle measures.",
+          "reviewer": "site-review-S43nBNhEgxfm-I9TM2wOZrVn-FHdlElW167YHwvz8aA",
+          "scope": "The question concerns the total repetition scale from Eq. (F.77). The next sentence introduces a separate existence question with Eq. (F.93), and Eq. (F.94) concerns the stochastic spectral gap. The interior gate index in Theorem F.4 belongs to the gradient-variance conclusion.",
+          "source_statement": "The first question after Eq. (F.92) in Appendix F.10, p. 46, reads “However, it is not at all immediate if \\(L_n\\in\\Omega(\\Delta_n^{-1}d_{k,n}n)\\) repetitions of a connected RBS/FBS ansatz \\(U_{0,n}\\) suffices to guarantee that the total unitary is an \\(O(1/\\exp(\\alpha n))\\)-approximate 2-design (for some \\(\\alpha>0\\)).” The formulas restore the PDF's mathematical typography."
+        },
+        "dependencies": "The correspondence uses the paper's product law for angles, primitivity of the stochastic pattern, and the unitary Haar projection. The fixed spectral-gap theorem in the handoff concerns Conjecture F.1.",
+        "domains": "For n at least two the data are time-ordered lists of gates with distinct endpoints and positive integer repetition counts. The spectral and moment conclusions apply eventually for 1 ≤ k < n, where the sector has dimension at least two.",
+        "evidence": {
+          "audit_sha256": "894be791b7b4c055f5e911c2e1ccb0980711c9b0aa140e5a59ed673fc2ba5230",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a64c4c698feeb95f54b65eacd00a31f074874f547354545caa43499a3179d356"
+        },
+        "nonvacuity": "A chain of nearest-neighbor gates supplies a polynomial connected family. Corollary F.1 gives positivity of the gap in the effective sector, so the ceiling of d times n divided by the gap gives an admissible repetition sequence.",
+        "preparer": "site-publication-b181ce074c5e638956e4143603d7e5113ad93d4c",
+        "reviewer": "site-review-S43nBNhEgxfm-I9TM2wOZrVn-FHdlElW167YHwvz8aA",
+        "source_sha256": "995c0165dcfce2907c5fd0f6477439809c7836875c8a44bd6beaa08b2be20161",
+        "target_digest": "dd4a7491cdd9959445644fa7a050c96b628e31b1a90c1dd384f999a330d72cfb"
+      },
       "source": {
         "authors": [
           "Léo Monbroussou",
@@ -39,7 +63,7 @@
         "revision": "b181ce074c5e638956e4143603d7e5113ad93d4c",
         "sha256": "995c0165dcfce2907c5fd0f6477439809c7836875c8a44bd6beaa08b2be20161"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd4a7491cdd9959445644fa7a050c96b628e31b1a90c1dd384f999a330d72cfb"
     }
   }
