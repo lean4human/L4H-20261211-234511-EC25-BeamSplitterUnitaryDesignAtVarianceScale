@@ -35,3 +35,29 @@ The portal freezes the statement below and registers the exact [Lean target](../
     For gate $j$ let $T_j$ be its sector matrix at angle $\pi/4$ with each entry squared. Set $T_n=T_{J_n}\cdots T_1$, with the first gate acting first, and $\Delta_n=1-\lvert\lambda_2(T_n)\rvert$, where eigenvalues are ordered by modulus with multiplicity. The lower bound on $L_n$ means that $L_n\ge c\,\Delta_n^{-1}d_{k,n}n$ for some $c>0$ and all sufficiently large $n$.
     
     The Lean target uses the projection onto the span of the two unitary-invariant pairings for the complex Haar moment. Its angle averages use eight equally spaced angles per gate, which exactly integrate all Fourier modes that occur in a single-gate second moment.
+
+## Source attribution
+
+Authors: Léo Monbroussou, Eliott Z. Mamon, Jonas Landman, Alex B. Grilo, Romain Kukla, Elham Kashefi
+
+Location: Appendix F, subsection ten, page 46, the question about the repetition bound of Theorem F Four after Equation F dot Ninety-two, with the error defined in Equations F dot Ninety and F dot Ninety-one.
+
+Monbroussou, Mamon, Landman, Grilo, Kukla and Kashefi asked whether the repetition bound in their variance theorem also gives exponentially accurate approximation to the complex unitary Haar second moment.
+
+Previous manuscript commit: `84e0b466ea221db646c0baeb77f0724684268746`
+
+## 中文题名
+
+方差定理的重复次数下界是否足以得到近似酉二设计？
+
+## 中文题面
+
+固定整数 $k\ge 1$。对每个 $n\ge 2$，设 $U_{0,n}$ 是 $n$ 个量子比特上的一个连通 RBS 或 FBS 门模式，含按时间排序的 $J_n$ 个门，并且 $J_n=O(n^a)$ 对某个 $a\ge 0$ 成立。在 $n>k$ 时，记重量 $k$ 扇区的维数为 $d_{k,n}=\binom nk$。对正整数序列 $(L_n)$，令 $U_{n,L_n}(\theta)$ 为将 $U_{0,n}$ 重复恰好 $L_n$ 次得到的电路。每次使用每个门时，其角度均在 $[0,2\pi]$ 上独立均匀抽取。定义误差
+$$
+D_n(L_n)=\left\|\mathbb E_{V\sim \mu_{\mathrm{Haar}}(U(d_{k,n}))}\big[V^{\otimes 2}\otimes\overline V^{\otimes 2}\big]-\mathbb E_\theta\big[U_{n,L_n}(\theta)^{\otimes 2}\otimes\overline{U_{n,L_n}(\theta)}^{\otimes 2}\big]\right\|_{\mathrm{op}}.
+$$
+上划线表示逐项复共轭，范数为欧氏算子范数。
+
+所有增长条件均取固定 $k$、$n\to\infty$。指数界允许常数 $C>0$、$\alpha>0$ 以及起始阈值依赖于门模式族与重复次数序列，并要求所有充分大的 $n$ 满足 $D_n(L_n)\le C e^{-\alpha n}$。
+
+对每个这样的门模式族及每个满足 $L_n\in\Omega(\Delta_n^{-1}d_{k,n}n)$ 的正整数重复次数序列，是否都存在 $\alpha>0$ 使得 $D_n(L_n)=O(e^{-\alpha n})$？
