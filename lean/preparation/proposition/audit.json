@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "在 n ≥ 2 且 1 ≤ k < n 时，维数至少为二，排除了维数零或一及 Haar 分母的退化。",
+      "clause": "fixed-weight-sector",
+      "conclusion": "这一扇区给出两种矩阵的基，维数同时进入方差尺度下界和复酉 Haar 投影公式。",
+      "definitions": "基态以 Fin n 的 k 元子集表示，与恰有 k 个一的比特串双射，所以维数为二项式系数。",
+      "dependencies": "对应第 3 页定义 2 与式 (2)，固定重量的渐近约定见第 42 页定理 F.4。",
+      "hypotheses": "Lean 明示 1 ≤ k，谱隙和二阶矩的最终比较还要求 k < n，与正文所述有效扇区一致。",
+      "nonvacuity": "任意固定正重量均有无限多个 n > k 可用于检验指数衰减，渐近比较确实覆盖无限尾部。",
+      "quantifiers": "先任取固定正整数重量，再使量子比特数 n 趋于无穷，保留论文的固定重量量词顺序。",
+      "scope_and_credit": "覆盖原作者任意固定正重量的范围。Lean 使用子集坐标，等价于原文的比特串坐标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n ≥ 2 的空模式无法连通，故自然蕴含 J_n ≥ 1。列表允许同一端点对重复出现。",
+      "clause": "connected-polynomial-patterns",
+      "conclusion": "只有满足这些条件的模式族进入充分性判断，保留了原文对连通且门数至多多项式的限制。",
+      "definitions": "列表表达门的时序，门端点关系生成无向图。原文双向边的强连通等价于此无向图连通。",
+      "dependencies": "对应定义 9、定义 F.1 及定理 F.4，原文每个门给出双向边，与 Lean 的无向闭包一致。",
+      "hypotheses": "要求每个门端点不同且连通性覆盖全部顶点。实数幂和界常数可分别向上取为自然数。",
+      "nonvacuity": "最近邻链给出 n−1 个门的连通模式，满足多项式门数条件并能用于所有 n ≥ 2。",
+      "quantifiers": "对每个 n ≥ 2 要求模式连通，门数的上界常数、次数和起始阈值可依赖该模式族。",
+      "scope_and_credit": "保留原作者对连通有序模式的全称范围，端点间距、门类型和重复边均依原门定义处理。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相邻端点间的计数为零，FBS 符号为一。同占或同空时，交换固定基态且对角元为一。",
+      "clause": "rbs-fbs-matrix-entries",
+      "conclusion": "两端同占据时为恒等块，异占时余弦在对角上，带原符号的正弦在对应非对角位置。",
+      "definitions": "端点交换给出唯一可能的非对角行，FBS 计算开区间内的占据数，取相应的奇偶符号。",
+      "dependencies": "对应第 3 页定义 3 和 4 及式 (3) 和 (5)，列 |10⟩ 给出正的带符号正弦，列 |01⟩ 给出负号。",
+      "hypotheses": "端点不同且交换保持总重量，两端点之间的占据也保持不变，所以同一旋转块的符号一致。",
+      "nonvacuity": "在 1 ≤ k < n 可以构造异占基态，故旋转定义实际覆盖了非恒等门的矩阵块。",
+      "quantifiers": "在每个列基态上逐项定义所有行的门矩阵元，布尔值为相应门调用选择 RBS 或 FBS。",
+      "scope_and_credit": "采用原作者的实正交门结构并保留 FBS 的占据奇偶性，第 46 页另行指定与复酉 Haar 矩比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一次重复给出单个平均模式，正整数条件排除了零次。恒等门块在所有离散角上保持恒等。",
+      "clause": "independent-angle-moments",
+      "conclusion": "独立性使矩阵期望按原时序因子化，列表反转后的乘积令最先列出的门最先作用。",
+      "definitions": "单门二阶矩的每个矩阵元是四个实门矩阵元的乘积，后两因子的共轭保持实矩阵元。",
+      "dependencies": "角度分布依引理 1，重复结构依定义 9 及式 (20) 和 (F.11)，正负角取向可借均匀分布反射对齐。",
+      "hypotheses": "四个因素各只有零频和频率 ±1，乘积频率在 −4 至 4 内，八点均值精确保留零频。",
+      "nonvacuity": "乘积均匀测度存在且门矩阵有界，八点求和精确给出所需矩，因此全电路比较没有采样误差。",
+      "quantifiers": "每个重复和门位置有独立均匀角，因而可逐位置取期望，再把同一模式的平均矩阵乘 L 次。",
+      "scope_and_credit": "八点公式是原连续平均的等价表示，逐门逐重复的独立取样与原作者的周期电路对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换固定某列时两个半权相加为一，正确给出两端同空或同占时的恒等块。",
+      "clause": "stochastic-pattern",
+      "conclusion": "Lean 的反序矩阵乘积得到式 (F.14) 的 T_J 至 T_1，以同一时间顺序作用在列向量上。",
+      "definitions": "两个半权项分别代表保持原基态和交换端点，恰为角 π/4 的门矩阵逐项平方。",
+      "dependencies": "逐项平方依式 (F.8)，模式乘积次序依式 (F.14)，引理 F.6 给出双随机性。",
+      "hypotheses": "半权项由 cos² 或 sin² 在 π/4 的取值给出，FBS 符号平方为一，随机门矩阵相同。",
+      "nonvacuity": "恒等矩阵和置换矩阵均双随机，平均与有序乘积保留全一方向及零和子空间。",
+      "quantifiers": "逐门构造指定扇区的全部矩阵元，并对每个 n 的有序门列表求乘积，保持模式随 n 变化。",
+      "scope_and_credit": "用原作者的随机坐标传播来定义重复下界的谱隙，复酉 Haar 误差使用独立定义的矩阵。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "特征值零给出间隙一。特征值模并列时同一最小间隙依然成立，论证无需可对角化。",
+      "clause": "variance-scale-repetition-bound",
+      "conclusion": "对零和空间每个复特征对要求 c d n ≤ L_n(1−|μ|)，等价于用其中最小的谱隙检验次数界。",
+      "definitions": "双随机性使常数线和零和空间都不变，本原性使特征值一为单根，第二大模出现在零和空间。",
+      "dependencies": "第 42–43 页式 (F.77) 与定理 F.4 定义该尺度，第 46 页式 (F.92) 后将其用于总次数。",
+      "hypotheses": "推论 F.1 提供有效扇区的本原性，绝对谱隙为正，允许将倒数下界等价地交叉相乘。",
+      "nonvacuity": "取 L_n 为 d n 除以正谱隙的向上取整即可满足下界，不依赖逆多项式谱隙猜想。",
+      "quantifiers": "正下界常数与阈值先于 n 及特征对选定，达到阈值后同一常数检验所有非平凡特征值。",
+      "scope_and_credit": "保留原作者对总重复下界的充分性提问，内部位置及多项式次数存在性各有独立的原文用途。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 2 时分母为六，公式仍定义。d = 1 时只剩一个配对，该退化维数在有效域之外。",
+      "clause": "complex-unitary-haar-moment",
+      "conclusion": "逆 Gram 矩阵给出分母 d(d²−1)，同序项系数为 d、交叉项系数为负一，对应 Lean 公式。",
+      "definitions": "同序配对 p 与交叉配对 q 张成酉不变空间，Haar 平均投影于此。Gram 矩阵对角为 d²、非对角为 d。",
+      "dependencies": "复酉 Haar 测度与逐项复共轭见式 (F.91)，配对和逆 Gram 矩阵给出与之等价的坐标表达。",
+      "hypotheses": "维数 d ≥ 2 保证两个配对线性独立，Gram 可逆。配对向量的坐标实值，投影核中共轭保持其值。",
+      "nonvacuity": "取两个不同基态可区分两个配对的坐标，故有效维数中存在实际的二维不变空间。",
+      "quantifiers": "在有效维数上对 U(d) 的 Haar 概率测度取矩，四重张量含两个普通因子和两个共轭因子。",
+      "scope_and_credit": "比较基准使用作者指定的 U(d) Haar 概率，保留初始电路实正交这一原材料的关键区别。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零向量两侧为零，非零向量归一化给出单位球算子范数，阈值可并入 n ≥ 2 与 n > k。",
+      "clause": "exponential-operator-norm-conclusion",
+      "conclusion": "结论恰为式 (F.90) 与 (F.91) 的误差指数衰减，证明目标真或给出目标反例均能答原问。",
+      "definitions": "A 取 Haar 矩减去电路矩，A 作用后对坐标范数平方求和，给出欧氏算子范数的齐次写法。",
+      "dependencies": "第 46 页式 (F.90)–(F.91) 给出误差，第 (F.92) 式后询问其指数衰减，Sc,∞ 取最大奇异值。",
+      "hypotheses": "要求 C 和 α 为正，因此可取非负平方根，且下界与正重复次数保留为蕴含前件。",
+      "nonvacuity": "有连通族及确实满足下界的次数序列，故指数结论会实际比较任意大的有效权重扇区。",
+      "quantifiers": "对每个满足正性和重复下界的 L，存在 C、α 与阈值，随后对全部足够大的 n 和复向量成立。",
+      "scope_and_credit": "表达原作者的全称充分性问题，式 (F.93) 对多项式次数的存在性判据留在另一原文子问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a64c4c698feeb95f54b65eacd00a31f074874f547354545caa43499a3179d356",
+  "repository": "lean4human/L4H-20261211-234511-EC25-BeamSplitterUnitaryDesignAtVarianceScale",
+  "reviewer_operation": "site-review-S43nBNhEgxfm-I9TM2wOZrVn-FHdlElW167YHwvz8aA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定原件为 arXiv:2309.15547v4，PDF 的 SHA-256 为 a23fa3a728a6812e6cfec7605fb5ecf752a9a4cfcb82a4d9725cb9a6339d355f，与 source.json 一致。已直接核读 PDF 第 46 页及布局文本第 2992–2995 行，核定式 (F.92) 后的第一句与式 (F.90) 和 (F.91) 一起给出本题。指定材料提供可见原句的 PDF，未提供 HTML 全文。定理 F.4 及式 (F.77)–(F.79) 证明的是梯度方差，其内部重复位置及两侧距离用于方差估计。接下来的多项式重复次数存在性和式 (F.93) 是另一问，式 (F.94) 属于谱隙猜想。原论文在附录 F.10 将当前问题作为待答问题提出。论文给出实正交门及扇区结构，其书面证明未从附加的正交不变张量推得本问否证。当前 admin-current.json 的 content.references 六条与生产请求一致，第 1 条的 origin 核对到论文六位作者及 2025 年。第 2 至 6 条分别定位到门与扇区、角度与模式、随机矩阵、连通与本原性、方差定理。六条承担原问或背景引文角色，目标以 open-question 登记。实现交接登记的固定谱隙声明覆盖不同命题。交接所述实正交不变量给出本问的解析否证，指定材料缺少承载该否证的公开文献引文及覆盖冻结目标的固定正式声明。旧版所缺 README 中文题名已由 changes.zh.title 补齐，现与 content.translations.zh.title 和修订请求同值。当前 README 英文假设和双语题面已逐字核对，同版管理详情包含对应中文假设和出处。两语公式原串和显示模式逐项匹配 KaTeX 0.19.1 记录的 88 项，记录无警告。Target.lean 字节与旧冻结目标及同版管理详情一致。",
+  "source_digest": "995c0165dcfce2907c5fd0f6477439809c7836875c8a44bd6beaa08b2be20161",
+  "target_id": "proposition"
+}
