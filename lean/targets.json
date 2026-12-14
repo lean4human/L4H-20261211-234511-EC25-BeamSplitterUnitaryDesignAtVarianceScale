@@ -36,8 +36,8 @@
         "locator": "Appendix F, subsection ten, page 46, the question about the repetition bound of Theorem F Four after Equation F dot Ninety-two, with the error defined in Equations F dot Ninety and F dot Ninety-one.",
         "path": "README.md",
         "prior_credit": "Monbroussou, Mamon, Landman, Grilo, Kukla and Kashefi asked whether the repetition bound in their variance theorem also gives exponentially accurate approximation to the complex unitary Haar second moment.",
-        "revision": "84e0b466ea221db646c0baeb77f0724684268746",
-        "sha256": "15e65f9c862365ef151c3071924c20de2716830c9dc9ecf10a90c67f0d542e2a"
+        "revision": "b181ce074c5e638956e4143603d7e5113ad93d4c",
+        "sha256": "995c0165dcfce2907c5fd0f6477439809c7836875c8a44bd6beaa08b2be20161"
       },
       "state": "preparing",
       "target_digest": "dd4a7491cdd9959445644fa7a050c96b628e31b1a90c1dd384f999a330d72cfb"
